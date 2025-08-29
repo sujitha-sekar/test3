@@ -1,0 +1,36 @@
+<div class="container">
+  <div appStyle>
+    <h1>Welcome</h1>
+    <h1>hello</h1>
+  </div>
+
+  <br />
+  <h1>{{time}}</h1>
+
+  <br />
+  <div>
+    <div fxLayout="row">
+      <button id="1" mat-raised-button color="primary" (click)="onClick('1')">Tab-1</button>
+      <button id="2" mat-raised-button color="primary" (click)="onClick('2')">Tab-2</button>
+      <button id="3" mat-raised-button color="primary" (click)="onClick('3')">Tab-3</button>
+    </div>
+    <div class="tab1" *ngIf="ids === '1'">
+      <h4>Tab-1 is Opened</h4>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vel fermentum sem. Vivamus non turpis eget
+        mauris accumsan lacinia. Integer tincidunt enim nec tortor eleifend dapibus. Aliquam commodo sapien a ultricies
+        bibendum.</p>
+    </div>
+    <div class="tab2" *ngIf="ids === '2'">
+      <h4>Tab-2 is Opened</h4>
+      <p>Sed efficitur felis ac enim sollicitudin, id malesuada lectus fringilla. Quisque tempor odio id orci dictum, a
+        ultrices nunc auctor. Nullam in nulla vel erat placerat posuere at at nunc.</p>
+    </div>
+    <div class="tab3" *ngIf="ids === '3'">
+      <h4>Tab-3 is Opened</h4>
+      <p>Pellentesque venenatis blandit aliquet. Donec in ex eu dolor rhoncus malesuada eget eu ante. Sed tincidunt nibh
+        eu bibendum pretium. Donec feugiat nec mauris in bibendum. Praesent luctus mi vel tellus sagittis, eget iaculis
+        justo elementum</p>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,43 @@
+<div class="container">
+  <div fxLayout="column" fxLayoutAlign="center center">
+    <textarea [(ngModel)]="commentText" placeholder="Add a comment" type="text"></textarea><br>
+    <div fxLayoutAlign="end center" fxLayoutGap="10px">
+      <mat-icon class="attach">attachment</mat-icon>
+      <button mat-raised-button color="primary" (click)="submitComment()">Submit</button>
+      <button mat-raised-button>Cancel</button>
+    </div>
+  </div>
+  <div *ngFor="let comment of display; let i=index">
+    <div fxLayout="column" fxLayoutGap="10px">
+      <div fxLayout="row" fxLayoutGap="10px">
+        <div><b>Google</b></div>
+        <div>{{today | date :' MMMM d, y, h:mm a'}}</div>
+      </div>
+      <div fxLayout="column" fxLayoutGap="10px">
+        <div> {{ comment.text }}</div>
+        <div fxLayout="row" fxLayoutGap="10px">
+          <!-- <mat-icon (click)="reply()">reply</mat-icon> -->
+          <button mat-stroked-button class="reply" (click)="onReplay(i)">REPLY</button>
+          <mat-icon class="favorite">favorite</mat-icon>
+          <mat-icon class="thumb_up">thumb_up</mat-icon>
+        </div>
+      </div>
+      <div>
+        <div *ngIf="comment.showInput" fxLayout="row" fxLayoutGap="10px">
+          <input [(ngModel)]="replyText" type="text">
+          <mat-icon (click)="submitReply(comment)">send</mat-icon>
+        </div>
+      </div>
+      <ul>
+        <li *ngFor="let reply of comment.replies">
+          <div fxLayout="column">
+            <div fxLayout="row" fxLayoutGap="10px">
+              <div><b>Google</b></div>
+              <div>{{today | date :' MMMM d, y, h:mm a'}}</div>
+            </div>
+            <div class="replyBottom"> {{ reply.text }}</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>

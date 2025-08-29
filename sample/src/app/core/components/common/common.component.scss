@@ -1,0 +1,22 @@
+// @Component({
+//   template: `
+//     <app-common [rowList]="data" [colList]="columns"></app-common>
+//   `
+// })
+// class TestHostComponent {
+//   @ViewChild(CommonComponent)
+//   public commonComponent!: CommonComponent;
+//   public data: Row[] = [];
+//   public columns: string[] = ['name', 'position', 'weight', 'symbol'];
+// }
+
+
+
+// it('should call ngOnChanges', () => {
+//   const component = new CommonComponent();
+//   let rowList = [{ id: 2, firstName: 'suji', email: 'suji@cen.com', roleId: 2 }];
+//   component.mtDataSource = new MatTableDataSource<any>(rowList);
+//   fixture.detectChanges();
+//   component.ngOnChanges({})
+//   expect(component.ngOnChanges).toBeDefined();
+// });

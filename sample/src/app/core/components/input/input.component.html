@@ -1,0 +1,20 @@
+<div class="container">
+  <div class="page-conatainer">
+    <h2>Highlight Pipe</h2>
+    <div class="content">
+      <label for="search-term">Search</label>
+      <input placeholder="Enter term" (input)="updateSearch($event)" id="search-term">
+    </div>
+    <h4 *ngFor="let result of results" [innerHTML]="result.summary | highlight: searchTerm"></h4>
+  </div>
+  <div class="page-conatainer">
+    <mat-form-field appearance="outline">
+      <input matInput type="text" placeholder="Enter values" #input (keyup)="onKeyup(input.value)">
+    </mat-form-field>
+  </div>
+  <div class="page-conatainer" *ngFor="let arr of array">
+    <mat-form-field appearance="outline">
+      <input matInput type="text" placeholder="Enter values">
+    </mat-form-field>
+  </div>
+</div>

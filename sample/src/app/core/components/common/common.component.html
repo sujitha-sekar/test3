@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="page-container">
+    EmployeeId : <input matInput type="text" [(ngModel)]="id">
+    EmployeeNmae : <input matInput type="text" [(ngModel)]="firstName">
+    <button (click)="onAdd()">Add</button>
+    <br />
+    <button mat-raised-button color="primary" (click)="send()">Send</button>
+  </div>
+  <div class="mat-elevation-z8">
+    <table mat-table matSort [dataSource]="mtDataSource" (matSortChange)="sortColumn($event)">
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="firstName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Email </th>
+        <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+      </ng-container>
+
+      <!-- Role Column -->
+      <ng-container matColumnDef="roleId">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Role </th>
+        <td mat-cell *matCellDef="let element"> {{element.role.name}} </td>
+      </ng-container>
+
+
+      <tr mat-header-row *matHeaderRowDef="colList"></tr>
+      <tr mat-row *matRowDef="let row; columns: colList;"></tr>
+    </table>
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of periodic elements">
+    </mat-paginator>
+  </div>
+</div>
+
+
+<!-- <div class="container">
+      <table>
+        <thead>
+          <tr>
+            <th *ngFor="let head of colList">{{head}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of rowList">
+            <td *ngFor="let head of colList">{{item[head]}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div> -->

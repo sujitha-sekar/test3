@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Age Pipe</h2>
+  <div class="page-container" fxLayout="row">
+    <h4>{{dateOfBirth | date}}</h4> ----->
+    <h4>{{dateOfBirth | age}}</h4>
+  </div>
+  <br />
+  <h2>Filter Pipe</h2>
+  <input type="text" [(ngModel)]="SearchText">
+  <ul>
+    <li *ngFor="let item of Subjects | filter : SearchText ">{{item}}</li>
+  </ul>
+  <br />
+  <h2>Percentage Pipe</h2>
+  <h4>UserMarks = {{UserMarks}}</h4>
+  <h4>Percentage = {{UserMarks | percent :TotalMarks: 2}}</h4>
+  <br />
+  <h2>Date Calculations Pipe</h2>
+  <h4>{{date1 | calDates : date2}}</h4>
+
+  <br />
+  <h2>Date Pipe</h2>
+  <div class="container">
+    <div fxLayout="column" fxLayoutGap="20px" fxLayoutAlign="center center">
+      <input [(ngModel)]="value">
+      <p>{{ value | dateFormate }}</p>
+    </div>
+    <div class="space">
+
+    </div>
+
+  </div>
+</div>

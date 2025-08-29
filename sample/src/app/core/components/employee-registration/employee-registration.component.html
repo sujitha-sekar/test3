@@ -1,0 +1,27 @@
+<div class="container">
+  <input appInputValid type="text" [(ngModel)]="value">
+  <h1>{{value}}</h1>
+
+  <br />
+  <div fxLayout="row">
+    <span>₹</span>
+    <div appInput></div>
+    <span>/month</span>
+  </div>
+
+
+  <br />
+  <button mat-raised-button color="primary" (click)="onToggle()">Toggle</button>
+  <h4 *appIfCondition="isShow">This is custom directive IF conditon!</h4>
+
+  <br />
+  <button mat-raised-button color="warn" [appToolTip]=" 'This is a demo Tool-Tip' ">Show</button>
+
+  <br />
+  <div class="head" appExpanHost>
+    <h1>hello</h1>
+  </div>
+
+  <br />
+
+</div>
